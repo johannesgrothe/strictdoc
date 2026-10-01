@@ -2971,6 +2971,50 @@ the cells apart and does not recognize the table. Correct the row by hand.
 [[/SECTION]]
 
 [[SECTION]]
+MID: b5816d9898c74f488fc4e68b6f41f80f
+UID: SECTION-UG-Drawio-image-directive
+TITLE: Rendering .drawio files with the drawio-image directive
+
+[TEXT]
+MID: 88c8bcbba95d4e25a4d12099c507f5fd
+STATEMENT: >>>
+StrictDoc can render a `draw.io <https://www.drawio.com/>`_ diagram file
+(``.drawio``) into an image and embed it, using the ``drawio-image`` RST
+directive:
+
+.. code:: strictdoc
+
+    [TEXT]
+    STATEMENT: >>>
+    .. drawio-image:: _assets/architecture.drawio
+       :page: Overview
+       :limit: some-cell-id
+       :width: 600
+    <<<
+
+The ``drawio-image`` directive accepts the same options as the regular RST
+``image`` directive (``:width:``, ``:height:``, ``:align:``, ``:class:``,
+``:name:``, etc.), plus two additional options:
+
+``:page:``
+    Name of the diagram page/sheet to export. If omitted, StrictDoc uses the
+    first page in the file.
+
+``:limit:``
+    ID of a cell on that page. When given, StrictDoc exports only the
+    diagram elements enclosed by that cell's boundary instead of the whole
+    page.
+
+StrictDoc renders the diagram at export time by shelling out to a locally
+installed `draw.io desktop <https://github.com/jgraph/drawio-desktop>`_
+application. Install it so it is discoverable on its own (for example, on
+your ``PATH``); StrictDoc does not currently offer a way to point it at a
+custom location.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
 MID: 83066d011cef4e8694aac5fbe90a357e
 TITLE: Mathjax support
 

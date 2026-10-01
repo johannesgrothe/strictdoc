@@ -17,6 +17,10 @@ from docutils.utils import SystemMessage
 from markupsafe import Markup
 from pygments.lexers import _load_lexers
 
+from strictdoc.formats.rst.directives.drawio_image import (
+    STRICTDOC_CACHE_DIR_SETTING,
+    DrawioImage,
+)
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.formats.rst.directives.raw_html_role import raw_html_role
 from strictdoc.formats.rst.directives.sphinx_style_math import (
@@ -40,6 +44,7 @@ MAX_RETRIES_FOR_CACHE_FILESYSTEM_LOCKING = 3
 
 class RstToHtmlFragmentWriter:
     directives.register_directive("image", WildcardEnhancedImage)
+    directives.register_directive("drawio-image", DrawioImage)
 
     roles.register_local_role("rawhtml", raw_html_role)
 
@@ -70,6 +75,7 @@ class RstToHtmlFragmentWriter:
         ).hexdigest()
 
         path_to_tmp_dir = project_config.get_path_to_cache_dir()
+        self.path_to_cache_dir: str = path_to_tmp_dir
         self.path_to_rst_cache_dir = os.path.join(
             path_to_tmp_dir, "rst", path_to_output_dir_md5
         )
@@ -195,6 +201,7 @@ class RstToHtmlFragmentWriter:
             "warning_stream": warning_stream,
             STRICTDOC_REFERENCE_PATH_SETTING: self.reference_path,
             STRICTDOC_FLAT_ASSETS_SETTING: self.flat_assets,
+            STRICTDOC_CACHE_DIR_SETTING: self.path_to_cache_dir,
         }
 
         output = publish_parts(
@@ -247,6 +254,7 @@ class RstToHtmlFragmentWriter:
             "warning_stream": warning_stream,
             STRICTDOC_REFERENCE_PATH_SETTING: self.reference_path,
             STRICTDOC_FLAT_ASSETS_SETTING: self.flat_assets,
+            STRICTDOC_CACHE_DIR_SETTING: self.path_to_cache_dir,
         }
 
         try:
