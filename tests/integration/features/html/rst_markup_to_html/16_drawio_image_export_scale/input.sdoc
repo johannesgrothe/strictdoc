@@ -1,0 +1,21 @@
+[DOCUMENT]
+TITLE: Hello world doc
+
+[TEXT]
+STATEMENT: >>>
+.. drawio-image:: _assets/diagram.drawio
+<<<
+
+[TEXT]
+STATEMENT: >>>
+.. drawio-image:: _assets/diagram.drawio
+   :export_scale: 1
+<<<
+
+[TEXT]
+STATEMENT: >>>
+.. drawio-image:: _assets/diagram.drawio
+   :page: pagerino
+   :limit: eERzdUeXhqdjQ1jmuvG7-1
+   :export_scale: 2
+<<<

@@ -2971,6 +2971,74 @@ the cells apart and does not recognize the table. Correct the row by hand.
 [[/SECTION]]
 
 [[SECTION]]
+MID: b5816d9898c74f488fc4e68b6f41f80f
+UID: SECTION-UG-Drawio-image-directive
+TITLE: Rendering .drawio files with the drawio-image directive
+
+[TEXT]
+MID: 88c8bcbba95d4e25a4d12099c507f5fd
+STATEMENT: >>>
+StrictDoc can render a `draw.io <https://www.drawio.com/>`_ diagram file
+(``.drawio``) into an image and embed it, using the ``drawio-image`` RST
+directive:
+
+.. code:: strictdoc
+
+    [TEXT]
+    STATEMENT: >>>
+    .. drawio-image:: _assets/architecture.drawio
+       :page: Overview
+       :limit: some-cell-id
+       :export_scale: 2
+       :width: 600
+    <<<
+
+The ``drawio-image`` directive accepts the same options as the regular RST
+``image`` directive (``:width:``, ``:height:``, ``:align:``, ``:class:``,
+``:name:``, etc.), plus three additional options:
+
+``:page:``
+    Name of the diagram page/sheet to export. If omitted, StrictDoc uses the
+    first page in the file.
+
+``:limit:``
+    ID of a cell on that page. When given, StrictDoc exports only the
+    diagram elements enclosed by that cell's boundary instead of the whole
+    page.
+
+``:export_scale:``
+    Scale factor for the PNG export, a positive integer. StrictDoc passes the
+    scale factor to draw.io. If omitted, StrictDoc uses the scale factor 5.
+    With ``:export_scale:``, StrictDoc adds ``__s<scale>`` to the name of the
+    PNG file, for example ``architecture__overview__s2.png``. As a result,
+    exports at different scale factors do not overwrite each other.
+
+    .. note::
+
+        At the default scale factor 5, draw.io can export a large diagram
+        incompletely. In the PNG, parts of the diagram are missing or in the
+        wrong place. For example, the problem affects a diagram of 1740 x 880
+        units. For a large diagram, set a lower scale factor, such as
+        ``:export_scale: 2`` or ``:export_scale: 1``.
+
+``:export_scale:`` sets the resolution of the PNG file. To change the size of
+the displayed image, use the ``:scale:``, ``:width:``, or ``:height:`` options
+of the ``image`` directive.
+
+The ``drawio-image`` directive reads only uncompressed diagram files. For a
+compressed file, StrictDoc reports an error. To save a diagram uncompressed,
+clear the **Compressed** option in draw.io under **File > Properties**.
+
+StrictDoc renders the diagram at export time by shelling out to a locally
+installed `draw.io desktop <https://github.com/jgraph/drawio-desktop>`_
+application. Install it so it is discoverable on its own (for example, on
+your ``PATH``); StrictDoc does not currently offer a way to point it at a
+custom location.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
 MID: 83066d011cef4e8694aac5fbe90a357e
 TITLE: Mathjax support
 

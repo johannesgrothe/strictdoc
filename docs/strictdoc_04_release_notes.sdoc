@@ -50,6 +50,38 @@ releases:
 <<<
 
 [[SECTION]]
+MID: 605e179ec8ef4548bb7edef4ded4766a
+TITLE: Unreleased
+
+[TEXT]
+MID: 9e44c01f5d684bd09939bd735ecac7a0
+STATEMENT: >>>
+This release contains the following enhancements:
+
+1\) The new ``drawio-image`` RST directive embeds a page of a draw.io diagram
+file (``.drawio``) as a PNG image. StrictDoc renders the PNG image during the
+export. For the rendering, StrictDoc runs a locally installed draw.io desktop
+application.
+
+The ``drawio-image`` directive accepts the options of the ``image`` directive
+and three additional options:
+
+- ``:page:`` selects the diagram page. By default, StrictDoc renders the first
+  page.
+- ``:limit:`` names a cell of the page. StrictDoc renders only the diagram
+  elements inside the boundary of that cell.
+- ``:export_scale:`` sets the scale factor of the PNG image. The default scale
+  factor is 5. At scale factor 5, draw.io can render a large diagram
+  incompletely. For a large diagram, set a lower scale factor.
+
+The ``drawio-image`` directive reads only uncompressed diagram files. The user
+guide section "Rendering .drawio files with the drawio-image directive"
+describes the directive.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
 MID: c5ff46043833457b92b6edc218c23fe7
 TITLE: 0.33.0 (2026-12-02)
 
